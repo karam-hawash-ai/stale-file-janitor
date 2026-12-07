@@ -1,0 +1,62 @@
+{
+  "max_delete_gb_per_run": 50,
+  "default_days": 30,
+  "min_days": 1,
+  "protect": [
+    "*/.git",
+    "*/.cache/huggingface",
+    "*/.ollama",
+    "*/.lmstudio",
+    "*/models"
+  ],
+  "rules": [
+    {
+      "name": "temp",
+      "type": "children",
+      "roots": ["{{TEMP}}"],
+      "exclude": [".*", "claude", "claude-*"],
+      "days": 30
+    },
+    {
+      "name": "claude-scratch",
+      "type": "children",
+      "roots": ["{{TEMP}}/claude/*", "{{TEMP}}/claude-*/*"],
+      "days": 30
+    },
+    {
+      "name": "agent-worktrees",
+      "type": "worktrees",
+      "search": ["{{HOME}}/projects", "{{HOME}}/code", "{{HOME}}/src", "{{HOME}}/dev", "{{HOME}}/work"],
+      "max_depth": 5,
+      "days": 30,
+      "orphan_days": 7
+    },
+    {
+      "name": "marked",
+      "type": "markers",
+      "search": [],
+      "days": 30,
+      "discover_every_days": 7
+    },
+    {
+      "name": "windows-crash-dumps",
+      "type": "children",
+      "enabled": false,
+      "os": ["windows"],
+      "roots": ["%LOCALAPPDATA%/CrashDumps"],
+      "days": 60
+    },
+    {
+      "name": "uv-cache-prune",
+      "type": "command",
+      "cmd": ["uv", "cache", "prune"],
+      "unless_running": ["uv", "uv.exe"]
+    },
+    {
+      "name": "npm-cache-verify",
+      "type": "command",
+      "cmd": ["npm", "cache", "verify"],
+      "unless_running": ["npm", "npm.cmd"]
+    }
+  ]
+}
